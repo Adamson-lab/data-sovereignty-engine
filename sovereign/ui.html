@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sovereignty Policy Engine</title>
+<style>:root{color-scheme:light dark}body{font:14px system-ui;margin:0}header{padding:.8rem 1rem;border-bottom:1px solid #8884}main{display:grid;grid-template-columns:380px 1fr;height:calc(100vh - 54px)}
+aside{overflow:auto;padding:.8rem 1rem;border-right:1px solid #8884}label{display:block;margin:.5rem 0 .1rem;font-weight:600;font-size:12px}select,input,button{font:inherit;padding:4px 6px;width:100%;box-sizing:border-box}
+.chk{display:inline-block;width:auto;margin:0 .6rem 0 0;font-weight:400}.chk input{width:auto}#res{overflow:auto;padding:1rem}.v{display:inline-block;color:#fff;border-radius:6px;padding:4px 14px;font-weight:800;font-size:20px}
+iframe{width:100%;height:78vh;border:1px solid #8884;margin-top:1rem}button{cursor:pointer;margin-top:.6rem;font-weight:700}@media(max-width:900px){main{grid-template-columns:1fr;height:auto}}</style>
+<header><b>🌍 Data Sovereignty & Residency Policy Engine</b></header>
+<main><aside><label>Data class</label><select id=dc></select>
+<label>Data subjects (whose data)</label><div id=sj></div>
+<label>Collected / currently in</label><select id=or></select>
+<label>Proposed storage region</label><select id=rg></select>
+<label>Transfer safeguards in place</label><div id=sg></div>
+<label>Key custody</label><select id=kc><option>provider_managed<option>customer_held</select>
+<label>Support/admin access from (country codes, comma separated)</label><input id=su placeholder="IE,IN">
+<label class=chk style="margin-top:.5rem"><input type=checkbox id=tia> Transfer Impact Assessment done</label>
+<button onclick=decide()>Evaluate transfer</button><button onclick=audit() style="background:#2e8b57;color:#fff">Audit sample bank estate →</button></aside>
+<div id=res>Choose a scenario and press <b>Evaluate transfer</b>, or audit the whole sample estate.</div></main>
+<script>
+const $=i=>document.getElementById(i),COL={DENY:'#c0392b',CONDITIONAL:'#e6a23c',ALLOW:'#2e8b57'};let M;
+(async()=>{M=await(await fetch('/api/meta')).json();
+$('dc').innerHTML=M.data_classes.map(c=>`<option>${c}`).join('');
+$('sj').innerHTML=M.subjects.map(s=>`<label class=chk><input type=checkbox value=${s} ${s=='EU'?'checked':''}>${s}</label>`).join('');
+$('sg').innerHTML=M.safeguards.map(s=>`<label class=chk><input type=checkbox value=${s}>${s}</label>`).join('');
+const o=M.regions.map(r=>`<option value=${r.code}>${r.code} (${r.country}, ${r.provider})`).join('');$('or').innerHTML=o;$('rg').innerHTML=o;$('rg').value='us-east-1';$('dc').value='financial'})();
+const checked=id=>[...$(id).querySelectorAll('input:checked')].map(x=>x.value);
+async function decide(){const body={data_class:$('dc').value,subjects:checked('sj'),origin:$('or').value,region:$('rg').value,safeguards:checked('sg'),key_custody:$('kc').value,tia_done:$('tia').checked,support_countries:$('su').value.split(',').map(s=>s.trim()).filter(Boolean)};
+ const r=await fetch('/api/decide',{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!r.ok){$('res').textContent=j.error;return}
+ const li=(a,t)=>a.length?`<h3>${t}</h3>`+a.map(x=>`<p><b>${x.id}</b> ${x.title}<br><span style=opacity:.7>${x.cite}</span><br>➜ ${x.fix}</p>`).join(''):'';
+ $('res').innerHTML=`<span class=v style="background:${COL[j.verdict]}">${j.verdict}</span> <span style=opacity:.7>storing in ${j.region} (${j.country})</span>`+li(j.violations,'Blocked by')+li(j.conditions,'Allowed only if')+
+ (j.satisfied.length?`<h3>Satisfied</h3>`+j.satisfied.map(x=>`✔ ${x.id} ${x.title}<br>`).join(''):'')+
+ (j.suggestions.length?`<h3>Where it could live instead</h3>`+j.suggestions.map(s=>`<p><b>${s.region}</b> (${s.country}) <span style="color:${COL[s.verdict]}">${s.verdict}</span> ${s.conditions.join('; ')}</p>`).join(''):'')}
+async function audit(){$('res').innerHTML='<iframe id=f></iframe>';const j=await(await fetch('/api/audit',{method:'POST',body:'{}'})).json();$('f').srcdoc=j.html}
+</script>

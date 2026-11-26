@@ -1,0 +1,97 @@
+{
+ "placements": 61,
+ "allow": 39,
+ "conditional": 9,
+ "deny": 13,
+ "score": 63.9,
+ "cross_border": 27,
+ "regimes_breached": [
+  "Brazil LGPD",
+  "China PIPL",
+  "EU GDPR",
+  "India payments",
+  "Nigeria NDPA",
+  "Nigeria gov data",
+  "Saudi gov data",
+  "US federal"
+ ],
+ "by_rule": [
+  {
+   "id": "EU-3",
+   "n": 10,
+   "regime": "EU GDPR",
+   "title": "Remote support access counts as a transfer",
+   "effect": "conditional"
+  },
+  {
+   "id": "EU-1",
+   "n": 3,
+   "regime": "EU GDPR",
+   "title": "Transfer out of EEA needs adequacy or safeguards",
+   "effect": "deny"
+  },
+  {
+   "id": "EU-2",
+   "n": 3,
+   "regime": "EU GDPR",
+   "title": "Transfer Impact Assessment required for non-adequate destinations",
+   "effect": "conditional"
+  },
+  {
+   "id": "EU-4",
+   "n": 2,
+   "regime": "EU GDPR",
+   "title": "US-headquartered provider: keys must stay under customer control",
+   "effect": "conditional"
+  },
+  {
+   "id": "NG-1",
+   "n": 2,
+   "regime": "Nigeria NDPA",
+   "title": "Cross-border transfer of Nigerian personal data",
+   "effect": "deny"
+  },
+  {
+   "id": "IN-1",
+   "n": 2,
+   "regime": "India payments",
+   "title": "Payment data stored only in India",
+   "effect": "deny"
+  },
+  {
+   "id": "US-1",
+   "n": 2,
+   "regime": "US federal",
+   "title": "Defense CUI: US sovereign region and US-only support",
+   "effect": "deny"
+  },
+  {
+   "id": "NG-2",
+   "n": 1,
+   "regime": "Nigeria gov data",
+   "title": "Government restricted data must be hosted in Nigeria",
+   "effect": "deny"
+  },
+  {
+   "id": "CN-1",
+   "n": 1,
+   "regime": "China PIPL",
+   "title": "Export of Chinese personal information",
+   "effect": "deny"
+  },
+  {
+   "id": "SA-1",
+   "n": 1,
+   "regime": "Saudi gov data",
+   "title": "Government restricted data must stay in the Kingdom",
+   "effect": "deny"
+  },
+  {
+   "id": "BR-1",
+   "n": 1,
+   "regime": "Brazil LGPD",
+   "title": "Transfer needs adequacy or contractual safeguards",
+   "effect": "deny"
+  }
+ ]
+}

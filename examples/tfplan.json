@@ -1,0 +1,93 @@
+{
+ "resource_changes": [
+  {
+   "address": "aws_s3_bucket.eu_customer_docs",
+   "type": "aws_s3_bucket",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "region": "eu-central-1",
+     "tags": {
+      "data-class": "personal",
+      "data-subjects": "EU",
+      "transfer-safeguards": "",
+      "key-custody": "customer_held",
+      "data-origin": "eu-central-1"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_rds_cluster.eu_ledger_dr",
+   "type": "aws_rds_cluster",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "region": "us-east-1",
+     "tags": {
+      "data-class": "financial",
+      "data-subjects": "EU",
+      "transfer-safeguards": "",
+      "key-custody": "provider_managed",
+      "data-origin": "eu-west-1"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket.ng_gov_archive",
+   "type": "aws_s3_bucket",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "region": "eu-west-1",
+     "tags": {
+      "data-class": "government_restricted",
+      "data-subjects": "NG",
+      "transfer-safeguards": "",
+      "key-custody": "provider_managed",
+      "data-origin": "ng-lagos-1"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_dynamodb_table.in_pay_events",
+   "type": "aws_dynamodb_table",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "region": "ap-southeast-1",
+     "tags": {
+      "data-class": "financial",
+      "data-subjects": "IN",
+      "transfer-safeguards": "",
+      "key-custody": "provider_managed",
+      "data-origin": "ap-south-1"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket.mystery",
+   "type": "aws_s3_bucket",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "region": "us-east-1",
+     "tags": {}
+    }
+   }
+  }
+ ]
+}

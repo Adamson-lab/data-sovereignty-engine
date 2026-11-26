@@ -1,0 +1,1091 @@
+{
+ "org": "Sample Bank plc",
+ "placements": [
+  {
+   "id": "p01",
+   "system": "core-banking",
+   "kind": "primary",
+   "data_class": "financial",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IE"
+   ]
+  },
+  {
+   "id": "p02",
+   "system": "core-banking",
+   "kind": "replica",
+   "data_class": "financial",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-central-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "DE"
+   ]
+  },
+  {
+   "id": "p03",
+   "system": "core-banking",
+   "kind": "dr",
+   "data_class": "financial",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "us-east-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p04",
+   "system": "eu-analytics",
+   "kind": "analytics",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "IE",
+    "IN"
+   ]
+  },
+  {
+   "id": "p05",
+   "system": "ng-crm",
+   "kind": "primary",
+   "data_class": "personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "ng-lagos-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p06",
+   "system": "ng-crm",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "eu-west-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p07",
+   "system": "ng-gov-payments",
+   "kind": "primary",
+   "data_class": "government_restricted",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "ng-lagos-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p08",
+   "system": "ng-gov-payments",
+   "kind": "replica",
+   "data_class": "government_restricted",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "af-south-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p09",
+   "system": "uk-cards",
+   "kind": "primary",
+   "data_class": "personal",
+   "subjects": [
+    "UK"
+   ],
+   "origin": "eu-west-2",
+   "region": "eu-west-2",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p10",
+   "system": "uk-cards",
+   "kind": "dr",
+   "data_class": "personal",
+   "subjects": [
+    "UK"
+   ],
+   "origin": "eu-west-2",
+   "region": "us-east-1",
+   "safeguards": [
+    "IDTA"
+   ],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p11",
+   "system": "india-payments",
+   "kind": "primary",
+   "data_class": "financial",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-south-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p12",
+   "system": "india-payments",
+   "kind": "analytics",
+   "data_class": "financial",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-southeast-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p13",
+   "system": "cn-subsidiary",
+   "kind": "primary",
+   "data_class": "personal",
+   "subjects": [
+    "CN"
+   ],
+   "origin": "cn-north-1",
+   "region": "cn-north-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p14",
+   "system": "cn-subsidiary",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "CN"
+   ],
+   "origin": "cn-north-1",
+   "region": "ap-southeast-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p15",
+   "system": "br-lending",
+   "kind": "primary",
+   "data_class": "personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "sa-east-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p16",
+   "system": "br-lending",
+   "kind": "analytics",
+   "data_class": "personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p17",
+   "system": "defense-unit",
+   "kind": "primary",
+   "data_class": "defense_cui",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-gov-west-1",
+   "region": "us-gov-west-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p18",
+   "system": "defense-unit",
+   "kind": "backup",
+   "data_class": "defense_cui",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-gov-west-1",
+   "region": "us-east-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p19",
+   "system": "defense-unit",
+   "kind": "support-mirror",
+   "data_class": "defense_cui",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-gov-west-1",
+   "region": "us-gov-west-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "US",
+    "IN"
+   ]
+  },
+  {
+   "id": "p20",
+   "system": "sa-gov-portal",
+   "kind": "replica",
+   "data_class": "government_restricted",
+   "subjects": [
+    "SA"
+   ],
+   "origin": "sa-dammam-1",
+   "region": "me-south-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p21",
+   "system": "sa-gov-portal",
+   "kind": "primary",
+   "data_class": "government_restricted",
+   "subjects": [
+    "SA"
+   ],
+   "origin": "sa-dammam-1",
+   "region": "sa-dammam-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p22",
+   "system": "app-15",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "sa-dammam-1",
+   "safeguards": [
+    "IDTA",
+    "NDPC_MECHANISM"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IN"
+   ]
+  },
+  {
+   "id": "p23",
+   "system": "app-26",
+   "kind": "replica",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IE",
+    "US"
+   ]
+  },
+  {
+   "id": "p24",
+   "system": "app-07",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "BCR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "DE",
+    "NG"
+   ]
+  },
+  {
+   "id": "p25",
+   "system": "app-22",
+   "kind": "replica",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "UK"
+   ],
+   "origin": "eu-west-2",
+   "region": "eu-west-2",
+   "safeguards": [
+    "BCR",
+    "IDTA"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IN",
+    "GB"
+   ]
+  },
+  {
+   "id": "p26",
+   "system": "app-10",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "sa-east-1",
+   "safeguards": [
+    "SCC",
+    "IDTA"
+   ],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "IE"
+   ]
+  },
+  {
+   "id": "p27",
+   "system": "app-07",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "IDTA"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "IE"
+   ]
+  },
+  {
+   "id": "p28",
+   "system": "app-11",
+   "kind": "replica",
+   "data_class": "financial",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "eu-north-1",
+   "safeguards": [
+    "SCC"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": []
+  },
+  {
+   "id": "p29",
+   "system": "app-02",
+   "kind": "logs",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "us-east-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p30",
+   "system": "app-14",
+   "kind": "logs",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "IDTA"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "GB"
+   ]
+  },
+  {
+   "id": "p31",
+   "system": "app-29",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "sa-east-1",
+   "safeguards": [],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": []
+  },
+  {
+   "id": "p32",
+   "system": "app-09",
+   "kind": "replica",
+   "data_class": "financial",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "IDTA"
+   ],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": []
+  },
+  {
+   "id": "p33",
+   "system": "app-20",
+   "kind": "analytics",
+   "data_class": "financial",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "IDTA",
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "DE",
+    "PH"
+   ]
+  },
+  {
+   "id": "p34",
+   "system": "app-30",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-sov-1",
+   "safeguards": [
+    "DPF",
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "PH",
+    "GB"
+   ]
+  },
+  {
+   "id": "p35",
+   "system": "app-02",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "us-east-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p36",
+   "system": "app-14",
+   "kind": "logs",
+   "data_class": "financial",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "eu-north-1",
+   "safeguards": [
+    "DPF",
+    "SCC"
+   ],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG",
+    "US"
+   ]
+  },
+  {
+   "id": "p37",
+   "system": "app-07",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "us-east-1",
+   "safeguards": [],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p38",
+   "system": "app-10",
+   "kind": "analytics",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG"
+   ]
+  },
+  {
+   "id": "p39",
+   "system": "app-05",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "cn-north-1",
+   "safeguards": [
+    "BCR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": []
+  },
+  {
+   "id": "p40",
+   "system": "app-03",
+   "kind": "analytics",
+   "data_class": "financial",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "ap-south-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p41",
+   "system": "app-26",
+   "kind": "analytics",
+   "data_class": "financial",
+   "subjects": [
+    "UK"
+   ],
+   "origin": "eu-west-2",
+   "region": "eu-west-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "GB"
+   ]
+  },
+  {
+   "id": "p42",
+   "system": "app-01",
+   "kind": "logs",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "cn-north-1",
+   "safeguards": [
+    "SCC",
+    "NDPC_MECHANISM"
+   ],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IE",
+    "IN"
+   ]
+  },
+  {
+   "id": "p43",
+   "system": "app-30",
+   "kind": "logs",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "me-south-1",
+   "safeguards": [
+    "NDPC_MECHANISM"
+   ],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p44",
+   "system": "app-08",
+   "kind": "replica",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "SCC_BR",
+    "IDTA"
+   ],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IN"
+   ]
+  },
+  {
+   "id": "p45",
+   "system": "app-17",
+   "kind": "backup",
+   "data_class": "financial",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-2",
+   "safeguards": [
+    "IDTA",
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG"
+   ]
+  },
+  {
+   "id": "p46",
+   "system": "app-14",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "UK"
+   ],
+   "origin": "eu-west-2",
+   "region": "eu-west-2",
+   "safeguards": [
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p47",
+   "system": "app-12",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "eu-west-1",
+   "safeguards": [
+    "DPF"
+   ],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "DE"
+   ]
+  },
+  {
+   "id": "p48",
+   "system": "app-21",
+   "kind": "logs",
+   "data_class": "financial",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "sa-east-1",
+   "safeguards": [
+    "NDPC_MECHANISM",
+    "IDTA"
+   ],
+   "tia_done": true,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "GB"
+   ]
+  },
+  {
+   "id": "p49",
+   "system": "app-23",
+   "kind": "analytics",
+   "data_class": "financial",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "DE",
+    "PH"
+   ]
+  },
+  {
+   "id": "p50",
+   "system": "app-25",
+   "kind": "analytics",
+   "data_class": "personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "ng-lagos-1",
+   "safeguards": [],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IE"
+   ]
+  },
+  {
+   "id": "p51",
+   "system": "app-21",
+   "kind": "analytics",
+   "data_class": "personal",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-south-1",
+   "safeguards": [
+    "DPF",
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": []
+  },
+  {
+   "id": "p52",
+   "system": "app-16",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-south-1",
+   "safeguards": [],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG",
+    "US"
+   ]
+  },
+  {
+   "id": "p53",
+   "system": "app-13",
+   "kind": "backup",
+   "data_class": "personal",
+   "subjects": [
+    "US"
+   ],
+   "origin": "us-east-1",
+   "region": "eu-central-1",
+   "safeguards": [
+    "SCC_BR"
+   ],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "DE"
+   ]
+  },
+  {
+   "id": "p54",
+   "system": "app-13",
+   "kind": "analytics",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "us-east-1",
+   "safeguards": [
+    "SCC_BR"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "GB",
+    "NG"
+   ]
+  },
+  {
+   "id": "p55",
+   "system": "app-08",
+   "kind": "logs",
+   "data_class": "personal",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-south-1",
+   "safeguards": [
+    "NDPC_MECHANISM"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG"
+   ]
+  },
+  {
+   "id": "p56",
+   "system": "app-17",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "sa-east-1",
+   "safeguards": [
+    "BCR"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "IE"
+   ]
+  },
+  {
+   "id": "p57",
+   "system": "app-14",
+   "kind": "replica",
+   "data_class": "personal",
+   "subjects": [
+    "EU"
+   ],
+   "origin": "eu-west-1",
+   "region": "ca-central-1",
+   "safeguards": [
+    "BCR",
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "US"
+   ]
+  },
+  {
+   "id": "p58",
+   "system": "app-08",
+   "kind": "logs",
+   "data_class": "financial",
+   "subjects": [
+    "IN"
+   ],
+   "origin": "ap-south-1",
+   "region": "ap-south-1",
+   "safeguards": [
+    "NDPC_MECHANISM",
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "NG"
+   ]
+  },
+  {
+   "id": "p59",
+   "system": "app-10",
+   "kind": "backup",
+   "data_class": "financial",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "eu-west-2",
+   "safeguards": [
+    "IDTA",
+    "DPF"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "IE",
+    "US"
+   ]
+  },
+  {
+   "id": "p60",
+   "system": "app-02",
+   "kind": "logs",
+   "data_class": "personal",
+   "subjects": [
+    "NG"
+   ],
+   "origin": "ng-lagos-1",
+   "region": "ng-lagos-1",
+   "safeguards": [
+    "SCC"
+   ],
+   "tia_done": false,
+   "key_custody": "customer_held",
+   "support_countries": [
+    "PH",
+    "GB"
+   ]
+  },
+  {
+   "id": "p61",
+   "system": "app-08",
+   "kind": "logs",
+   "data_class": "sensitive_personal",
+   "subjects": [
+    "BR"
+   ],
+   "origin": "sa-east-1",
+   "region": "eu-north-1",
+   "safeguards": [],
+   "tia_done": true,
+   "key_custody": "provider_managed",
+   "support_countries": [
+    "IN",
+    "IE"
+   ]
+  }
+ ]
+}

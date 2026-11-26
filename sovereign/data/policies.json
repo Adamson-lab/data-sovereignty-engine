@@ -1,0 +1,457 @@
+[
+ {
+  "id": "EU-1",
+  "regime": "EU GDPR",
+  "title": "Transfer out of EEA needs adequacy or safeguards",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "EU"
+    }
+   ]
+  },
+  "require": {
+   "any": [
+    {
+     "f": "dest.country",
+     "in_set": "EU_OK"
+    },
+    {
+     "f": "safeguards",
+     "has": "SCC"
+    },
+    {
+     "f": "safeguards",
+     "has": "BCR"
+    },
+    {
+     "all": [
+      {
+       "f": "dest.country",
+       "eq": "US"
+      },
+      {
+       "f": "safeguards",
+       "has": "DPF"
+      }
+     ]
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "GDPR Art. 44-46",
+  "fix": "Place in an EEA/adequate region, or put SCCs/BCRs (or DPF for a certified US recipient) in place"
+ },
+ {
+  "id": "EU-2",
+  "regime": "EU GDPR",
+  "title": "Transfer Impact Assessment required for non-adequate destinations",
+  "when": {
+   "all": [
+    {
+     "all": [
+      {
+       "f": "data_class",
+       "in": [
+        "personal",
+        "sensitive_personal",
+        "financial"
+       ]
+      },
+      {
+       "f": "subjects",
+       "has": "EU"
+      }
+     ]
+    },
+    {
+     "not": {
+      "f": "dest.country",
+      "in_set": "EU_OK"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "f": "dest.country",
+        "eq": "US"
+       },
+       {
+        "f": "safeguards",
+        "has": "DPF"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "require": {
+   "f": "tia_done",
+   "eq": true
+  },
+  "effect": "conditional",
+  "cite": "Schrems II (C-311/18); EDPB Rec. 01/2020",
+  "fix": "Complete and file a Transfer Impact Assessment"
+ },
+ {
+  "id": "EU-3",
+  "regime": "EU GDPR",
+  "title": "Remote support access counts as a transfer",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "EU"
+    }
+   ]
+  },
+  "require": {
+   "f": "support_countries",
+   "subset_of_set": "EU_OK"
+  },
+  "effect": "conditional",
+  "cite": "GDPR Art. 44; EDPB Guidelines 05/2021",
+  "fix": "Restrict support access to EEA/adequate countries, or add safeguards and a TIA for the access path"
+ },
+ {
+  "id": "EU-4",
+  "regime": "EU GDPR",
+  "title": "US-headquartered provider: keys must stay under customer control",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "EU"
+    },
+    {
+     "f": "dest.hq",
+     "eq": "US"
+    }
+   ]
+  },
+  "require": {
+   "f": "key_custody",
+   "eq": "customer_held"
+  },
+  "effect": "conditional",
+  "cite": "EDPB Rec. 01/2020 (technical supplementary measures)",
+  "fix": "Move to customer-held keys (external HSM in-region) or an EU sovereign provider"
+ },
+ {
+  "id": "UK-1",
+  "regime": "UK GDPR",
+  "title": "UK transfer needs adequacy regulations, IDTA or UK Addendum",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "UK"
+    }
+   ]
+  },
+  "require": {
+   "any": [
+    {
+     "f": "dest.country",
+     "in_set": "UK_OK"
+    },
+    {
+     "f": "safeguards",
+     "has": "IDTA"
+    },
+    {
+     "f": "safeguards",
+     "has": "UK_ADDENDUM"
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "UK GDPR Ch. V",
+  "fix": "Use a UK-adequate region or sign IDTA / UK Addendum"
+ },
+ {
+  "id": "NG-1",
+  "regime": "Nigeria NDPA",
+  "title": "Cross-border transfer of Nigerian personal data",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "NG"
+    }
+   ]
+  },
+  "require": {
+   "any": [
+    {
+     "f": "dest.country",
+     "eq": "NG"
+    },
+    {
+     "f": "dest.country",
+     "in_set": "adequacy.NG"
+    },
+    {
+     "f": "safeguards",
+     "has": "NDPC_MECHANISM"
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "Nigeria Data Protection Act 2023 (cross-border provisions)",
+  "fix": "Keep in Nigeria, or document an NDPC-recognised transfer mechanism"
+ },
+ {
+  "id": "NG-2",
+  "regime": "Nigeria gov data",
+  "title": "Government restricted data must be hosted in Nigeria",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "eq": "government_restricted"
+    },
+    {
+     "f": "subjects",
+     "has": "NG"
+    }
+   ]
+  },
+  "require": {
+   "f": "dest.country",
+   "eq": "NG"
+  },
+  "effect": "deny",
+  "cite": "Nigerian government data-hosting guidance (illustrative)",
+  "fix": "Host in a Nigerian region; no replicas abroad"
+ },
+ {
+  "id": "US-1",
+  "regime": "US federal",
+  "title": "Defense CUI: US sovereign region and US-only support",
+  "when": {
+   "f": "data_class",
+   "eq": "defense_cui"
+  },
+  "require": {
+   "all": [
+    {
+     "f": "dest.country",
+     "eq": "US"
+    },
+    {
+     "f": "dest.sovereign",
+     "eq": true
+    },
+    {
+     "f": "support_countries",
+     "subset_of_set": "US_ONLY"
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "DFARS 252.204-7012; ITAR/EAR; FedRAMP High",
+  "fix": "Use GovCloud-class region and US-person-only support"
+ },
+ {
+  "id": "SA-1",
+  "regime": "Saudi gov data",
+  "title": "Government restricted data must stay in the Kingdom",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "eq": "government_restricted"
+    },
+    {
+     "f": "subjects",
+     "has": "SA"
+    }
+   ]
+  },
+  "require": {
+   "f": "dest.country",
+   "eq": "SA"
+  },
+  "effect": "deny",
+  "cite": "Saudi NCA cloud controls / localisation (illustrative)",
+  "fix": "Host in a Saudi sovereign region"
+ },
+ {
+  "id": "CN-1",
+  "regime": "China PIPL",
+  "title": "Export of Chinese personal information",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "CN"
+    }
+   ]
+  },
+  "require": {
+   "any": [
+    {
+     "f": "dest.country",
+     "eq": "CN"
+    },
+    {
+     "f": "safeguards",
+     "has": "CAC_ASSESSMENT"
+    },
+    {
+     "f": "safeguards",
+     "has": "CN_STANDARD_CONTRACT"
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "PIPL Art. 38",
+  "fix": "Keep in China, or complete CAC assessment / standard contract filing"
+ },
+ {
+  "id": "IN-1",
+  "regime": "India payments",
+  "title": "Payment data stored only in India",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "eq": "financial"
+    },
+    {
+     "f": "subjects",
+     "has": "IN"
+    }
+   ]
+  },
+  "require": {
+   "f": "dest.country",
+   "eq": "IN"
+  },
+  "effect": "deny",
+  "cite": "RBI payment-data storage directive (2018)",
+  "fix": "Store full payment data in India; foreign leg may process only"
+ },
+ {
+  "id": "IN-2",
+  "regime": "India DPDP",
+  "title": "No transfer to government-restricted countries",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "IN"
+    }
+   ]
+  },
+  "require": {
+   "f": "dest.country",
+   "not_in_set": "restricted.IN"
+  },
+  "effect": "deny",
+  "cite": "DPDP Act 2023 s.16",
+  "fix": "Check the notified restricted-country list (configure restricted.IN)"
+ },
+ {
+  "id": "BR-1",
+  "regime": "Brazil LGPD",
+  "title": "Transfer needs adequacy or contractual safeguards",
+  "when": {
+   "all": [
+    {
+     "f": "data_class",
+     "in": [
+      "personal",
+      "sensitive_personal",
+      "financial"
+     ]
+    },
+    {
+     "f": "subjects",
+     "has": "BR"
+    }
+   ]
+  },
+  "require": {
+   "any": [
+    {
+     "f": "dest.country",
+     "eq": "BR"
+    },
+    {
+     "f": "dest.country",
+     "in_set": "adequacy.BR"
+    },
+    {
+     "f": "safeguards",
+     "has": "SCC_BR"
+    },
+    {
+     "f": "safeguards",
+     "has": "BCR"
+    }
+   ]
+  },
+  "effect": "deny",
+  "cite": "LGPD Art. 33",
+  "fix": "Use Brazilian standard clauses or keep in Brazil"
+ }
+]
